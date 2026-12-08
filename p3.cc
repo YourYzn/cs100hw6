@@ -45,9 +45,9 @@ public:
             typename = std::enable_if_t<std::is_base_of_v<
                 std::forward_iterator_tag,
                 typename std::iterator_traits<ForwardIter>::iterator_category>>>
-  Dynarray(ForwardIter begin, ForwardIter end) : data_(nullptr), size_(0) {
-    size_ = static_cast<size_type>(std::distance(begin, end));
-    data_ = new value_type[size_];
+  Dynarray(ForwardIter begin, ForwardIter end)
+      : data_(new value_type[static_cast<size_type>(std::distance(begin, end))]),
+        size_(static_cast<size_type>(std::distance(begin, end))) {
     std::copy(begin, end, data_);
   }
 
